@@ -46,7 +46,7 @@ This dataset was generated for a face authentication system proof-of-concept, co
 guidance_scale = 6.0
 num_inference_steps = 20
 negative_prompt = "cartoon, anime, 3d render, painting, kid, child, smooth plastic skin, distorted eyes, altered jawline, ugly, blur"
-
+```
 # Identity-specific strengths
 Student1: base_strength = 0.20  (±0.02 variation)
 Student2: base_strength = 0.20  (±0.02 variation)
