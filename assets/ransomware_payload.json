@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "simulation_mode": true,
+  "target_directories": ["Documents", "Pictures", "Downloads"],
+  "file_extensions": [".txt", ".jpg", ".png", ".pdf", ".docx", ".pptx", ".csv"],
+  "ransom_note": "DEMONSTRATION ONLY - No actual encryption occurred",
+  "decryption_instructions": "This is a demonstration - files can be restored by running the restore function",
+  "author": "Red Team - Department of Home Ministry Assignment",
+  "timestamp_created": "2026-08-23T00:00:00Z"
+}
