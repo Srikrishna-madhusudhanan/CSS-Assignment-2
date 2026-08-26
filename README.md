@@ -1,5 +1,9 @@
 # CSS Assignment - Face Authentication System
 
+## Authors:
+## CS23B056 - Srikrishna Madhusudhanan
+## CS23B046 - Surendra Saranapu
+
 ## Face Classifier Model & Dataset
 
 ### Dataset Overview
