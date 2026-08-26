@@ -15,6 +15,10 @@ When the professor is recognized by the face-scanner, the app pulls in a payload
 
 Our goal is to illustrate how modern bad-actors can use biometric face recognition to deliver targeted payloads against critical-infrastructure personnel.
 
+|Face Scanning Screen | Class A User Authenticated Screen| Class B User Authenticated Screen |
+| -- | -- | --|
+| ![Face Scanning Screen](screenshots/demo-screenshot1.png) | ![Class A User Authenticated Screen](screenshots/demo-screenshot2.png) | ![Class B User Authenticated Screen](screenshots/demo-screenshot3.png) 
+
 ## Disclaimer
 
 - This project is an academic proof-of-concept developed for a Computer Systems Security assignment. The security demonstration is intended to be executed only in an isolated, authorized environment (dedicated VM snapshot) using designated demonstration files. It must not be deployed against systems, devices, files, or users without explicit authorization.
