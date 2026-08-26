@@ -1,8 +1,24 @@
-# CSS Assignment - Face Authentication System
+# Computer Systems Security (CS402M) Assignment
+# Android App for Face Authentication and Ransomware Simulation
 
 ## Authors:
 ## CS23B056 - Srikrishna Madhusudhanan
 ## CS23B046 - Surendra Saranapu
+
+## Introduction
+We have developed a fully functional face-authentication +  Ransomware Simulator Android app for our Computer System Security Course. The app detects people from 2 classes: 
+- Class A (Student 1 and Student 2)
+- Class B (Target professor)
+
+When the students are recognized by the face-scanner, the app authenticates them and records it in the authentication log.
+When the professor is recognized by the face-scanner, the app pulls in a payload to encrypt all the files in the Android filesystem, and requests for a 'Ransom' to decrypt the files.
+
+Our goal is to illustrate how modern bad-actors can use biometric face recognition to deliver targeted payloads against critical-infrastructure personnel.
+
+## Disclaimer
+
+- This project is an academic proof-of-concept developed for a Computer Systems Security assignment. The security demonstration is intended to be executed only in an isolated, authorized environment (dedicated VM snapshot) using designated demonstration files. It must not be deployed against systems, devices, files, or users without explicit authorization.
+- This repository contains NO functional encryption code or payload.
 
 ## Face Classifier Model & Dataset
 
@@ -212,10 +228,11 @@ matplotlib>=3.5.0
 
 ### Known Limitations
 
-* **Identity Preservation:** At strength values of 0.20–0.25, some identity features may be slightly altered.
+* **Identity Preservation:** At strength values of 0.20–0.25, we observed that in some photos, some identity features were slightly altered. 
 * **Background Variation:** Variation is primarily controlled through prompts.
 * **Expression Diversity:** Facial expression variation is limited.
 * **Age Variation:** Prompts include age ranges, but no specialized aging model is used.
+* **Controlled Facial Variations**: The facial variations like beard, eyeglasses, hairstyle etc. were altered slightly in the photos but not extremely since we wanted to preserve the identity of the person first and foremost.
 
 ### Usage Notes
 
