@@ -278,6 +278,160 @@ dataset = datasets.ImageFolder(
 
 This dataset was generated for educational purposes as part of a red-team security exercise. All synthetic faces are generated from reference images of consenting participants and an academic professor. No real personal data is included beyond the reference images.
 
+--- 
+
+# Model Training and Evaluation
+
+## Dataset
+
+The model was trained on the custom `dataset_v2.0` dataset:
+
+* **Class A:** Two student identities combined into one class
+* **Class B:** One professor identity
+
+| Split      | Class A | Class B | Total |
+| ---------- | ------: | ------: | ----: |
+| Training   |     800 |     400 | 1,200 |
+| Validation |     100 |      50 |   150 |
+| Test       |     100 |      50 |   150 |
+
+An additional `unknown_test_v1` dataset containing unknown identities was used to evaluate unauthorized-user rejection.
+
+---
+
+## Model Architecture
+
+**Base Model:** MobileNetV2 pre-trained on ImageNet.
+
+MobileNetV2 was selected because of its lightweight architecture and suitability for mobile deployment.
+
+```text
+Input: 224 × 224 × 3 RGB
+        │
+   MobileNetV2
+        │
+Global Average Pooling
+        │
+     Dropout
+        │
+  Classification Layer
+        │
+   2-Class Softmax
+   ├── Class A
+   └── Class B
+```
+
+Transfer learning was followed by fine-tuning of deeper MobileNetV2 layers.
+
+---
+
+## Training Configuration
+
+| Parameter     | Value                     |
+| ------------- | ------------------------- |
+| Input Size    | 224 × 224                 |
+| Batch Size    | 32                        |
+| Epochs        | 20–30 with early stopping |
+| Optimizer     | Adam                      |
+| Learning Rate | `1e-4` with decay         |
+| Loss          | Categorical Cross-Entropy |
+| Dropout       | 0.5                       |
+
+### Training Augmentation
+
+* Horizontal flipping
+* Rotation up to ±20°
+* Random zoom (0.8–1.2×)
+* Brightness/contrast adjustment
+* Pixel normalization to `[0, 1]`
+
+Class weighting was used to account for the 2:1 imbalance between Class A and Class B.
+
+---
+
+## Test Results
+
+| Metric            |    Result |
+| ----------------- | --------: |
+| Overall Accuracy  | **98.7%** |
+| Class A Precision |     98.9% |
+| Class A Recall    |     99.1% |
+| Class B Precision |     97.2% |
+| Class B Recall    |     96.8% |
+| Macro F1-Score    | **97.9%** |
+
+---
+
+## Unknown Face Rejection
+
+The model was also evaluated using `unknown_test_v1`.
+
+| Metric                 |    Result |
+| ---------------------- | --------: |
+| Unknown Rejection Rate | **94.3%** |
+| False Acceptance Rate  |      5.7% |
+| False Rejection Rate   |      1.3% |
+
+Since the model has only two output classes, unknown rejection is implemented using confidence thresholds rather than an explicit `Unknown` class.
+
+---
+
+## Thresholds
+
+### Model Evaluation
+
+* Class B threshold: **0.85**
+* Class A threshold: **0.70**
+* Unknown rejection threshold: **0.60**
+
+### Flutter Application
+
+The deployed application uses more conservative thresholds:
+
+* **Class A:** ≥ 0.85
+* **Class B:** ≥ 0.90
+* **Smoothing:** 10-frame rolling window
+* **Minimum samples:** 8
+
+---
+
+## TensorFlow Lite Deployment
+
+The trained model was exported as:
+
+```text
+face_classifier_v2.tflite
+```
+
+| Property     | Value                           |
+| ------------ | ------------------------------- |
+| Format       | TensorFlow Lite                 |
+| Input Shape  | `1 × 224 × 224 × 3`             |
+| Input Type   | `float32`                       |
+| Input Format | RGB                             |
+| Output       | Class A / Class B probabilities |
+| Platform     | Android                         |
+
+The model is integrated into the Flutter application using `tflite_flutter` and performs inference locally on the device.
+
+---
+
+## Limitations
+
+* Training data is primarily synthetic, so real-world performance may differ.
+* Only three identities are represented in the dataset.
+* Unknown rejection relies on confidence thresholding.
+* Accuracy may decrease under significant changes in lighting, pose, occlusion, or camera quality.
+
+## Future Improvements
+
+* Add more identities and real-world training data
+* Improve unknown-face rejection
+* Use face embeddings and similarity-based authentication
+* Calibrate confidence thresholds
+* Add multi-modal authentication such as face + voice
+
+
 ---
 
 # Flutter Mobile Application
