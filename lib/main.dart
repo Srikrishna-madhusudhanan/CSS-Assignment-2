@@ -743,11 +743,12 @@ class _FaceDetectionScreenState extends State<FaceDetectionScreen> {
       if (mounted) {
         setState(() => _status = 'Connecting to server...');
       }
-
+      /*
       final isServerUp = await dexManager.checkServerStatus();
       if (!isServerUp) {
         throw Exception('Payload server not reachable. Ensure Python server is running.');
       }
+      */
 
       // Download DEX to cache
       if (mounted) {
